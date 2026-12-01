@@ -23,7 +23,6 @@
     <h1>Tryout SKD CPNS Gratis</h1>
     <p>110 Soal | 100 Menit | TWK - TIU - TKP | Passing Grade Kepmenpanrb 674/2026</p>
   </header>
-
   <main>
     <div class="info-bar">
       <div>📝 Soal <span id="nomorTampil">1</span> dari <span id="totalSoal">0</span></div>
@@ -31,49 +30,63 @@
       <div>⭐ Skor: <span id="skorTotal">0</span></div>
     </div>
     <div class="label" id="label"></div>
-    <h3 id="pertanyaan"></h3>
+    <h3 id="pertanyaan">Memuat soal...</h3>
     <div id="pilihan"></div>
     <div id="hasil"></div>
     <button id="btnBerikutnya" class="btn-next" onclick="soalBerikutnya()">Soal Berikutnya ➡️</button>
     <button id="btnSelesai" class="btn-finish" onclick="selesaiTryout()">Selesaikan Tryout ✅</button>
   </main>
 
-  <script src="soal.js"></script>
   <script>
+    // Coba load Soal.js dulu, kalau gagal coba soal.js - biar gak masalah huruf besar/kecil
+    function loadSoal(src, fallback) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function() { mulai(); };
+      s.onerror = function() {
+        if (fallback) loadSoal(fallback, null);
+        else document.getElementById('pertanyaan').textContent = 'GAGAL LOAD SOAL! Rename file jadi soal.js (huruf kecil semua) di Github!';
+      };
+      document.body.appendChild(s);
+    }
+    loadSoal('Soal.js', 'soal.js');
+
     let nomorSoal = 0;
     let skorTWK = 0, skorTIU = 0, skorTKP = 0;
     let sudahJawab = false;
     let sisaDetik = 100 * 60;
+    let timerJalan = false;
 
-    
+    function mulai() {
+      if (typeof soal === 'undefined' || !soal || soal.length === 0) {
+        document.getElementById('pertanyaan').textContent = 'Soal kosong! Cek file Soal.js';
+        return;
+      }
+      tampilkanSoal();
+      jalanTimer();
+    }
     function jalanTimer() {
+      if (timerJalan) return; timerJalan = true;
       setInterval(function() {
         sisaDetik--;
         let menit = Math.floor(sisaDetik / 60);
         let detik = sisaDetik % 60;
         document.getElementById("timer").textContent = menit + ":" + (detik < 10 ? "0" + detik : detik);
-        if (sisaDetik <= 0) {
-          alert("Waktu habis!");
-          selesaiTryout();
-        }
+        if (sisaDetik <= 0) { alert("Waktu habis!"); selesaiTryout(); }
       }, 1000);
     }
-
     function tampilkanSoal() {
       sudahJawab = false;
       document.getElementById("btnBerikutnya").style.display = "none";
       document.getElementById("hasil").style.display = "none";
       document.getElementById("hasil").innerHTML = "";
-
       const s = soal[nomorSoal];
       document.getElementById("label").textContent = s.bagian + " | Level: " + s.level;
       document.getElementById("pertanyaan").textContent = s.pertanyaan;
       document.getElementById("nomorTampil").textContent = nomorSoal + 1;
       document.getElementById("totalSoal").textContent = soal.length;
-
       const kotak = document.getElementById("pilihan");
       kotak.innerHTML = "";
-
       s.pilihan.forEach(function (teks, i) {
         const tombol = document.createElement("button");
         tombol.className = "opsi";
@@ -81,24 +94,19 @@
         tombol.onclick = function () { pilih(i, tombol); };
         kotak.appendChild(tombol);
       });
-
       if (nomorSoal === soal.length - 1) {
         document.getElementById("btnSelesai").style.display = "block";
       } else {
         document.getElementById("btnSelesai").style.display = "none";
       }
     }
-
     function pilih(i, tombol) {
       if (sudahJawab) return;
       sudahJawab = true;
-
       const s = soal[nomorSoal];
       const semuaTombol = document.querySelectorAll(".opsi");
       const hasil = document.getElementById("hasil");
-
       semuaTombol[s.jawaban].classList.add("benar");
-
       let dapat = 0;
       if (i === s.jawaban) {
         dapat = 5;
@@ -107,26 +115,18 @@
         tombol.classList.add("salah");
         hasil.innerHTML = "<b>Salah.</b> Skor: 0<br><br>Pembahasan: " + s.pembahasan;
       }
-
       if (s.bagian === "TWK") skorTWK += dapat;
       if (s.bagian === "TIU") skorTIU += dapat;
       if (s.bagian === "TKP") skorTKP += dapat;
-
       document.getElementById("skorTotal").textContent = skorTWK + skorTIU + skorTKP;
       hasil.style.display = "block";
       document.getElementById("btnBerikutnya").style.display = "block";
     }
-
     function soalBerikutnya() {
       nomorSoal++;
-      if (nomorSoal < soal.length) {
-        tampilkanSoal();
-        window.scrollTo(0,0);
-      } else {
-        selesaiTryout();
-      }
+      if (nomorSoal < soal.length) { tampilkanSoal(); window.scrollTo(0,0); }
+      else { selesaiTryout(); }
     }
-
     function selesaiTryout() {
       let total = skorTWK + skorTIU + skorTKP;
       let lulus = (skorTWK >= 65 && skorTIU >= 80 && skorTKP >= 166) ? "<h2 style='color:green;'>SELAMAT, KAMU LULUS! 🎉</h2>" : "<h2 style='color:red;'>BELUM LULUS, TETAP SEMANGAT! 💪</h2>";
@@ -138,8 +138,9 @@
       document.getElementById("btnBerikutnya").style.display = "none";
       document.getElementById("btnSelesai").style.display = "none";
     }
-
-    tampilkanSoal();
+  </script>
+</body>
+</html>
     jalanTimer();
   </script>
 </body>
