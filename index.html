@@ -1,0 +1,146 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tryout SKD CPNS Gratis</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; }
+    header { background: #1e3a8a; color: white; padding: 24px; text-align: center; }
+    main { max-width: 600px; margin: 24px auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .label { font-size: 14px; color: #475569; margin-bottom: 12px; }
+    .opsi { display: block; width: 100%; text-align: left; background: #f8fafc; color: #0f172a; border: 2px solid #cbd5e1; padding: 12px 16px; margin-top: 10px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    .opsi:hover { border-color: #2563eb; }
+    .benar { background: #dcfce7; border-color: #16a34a; }
+    .salah { background: #fee2e2; border-color: #dc2626; }
+    #hasil { margin-top: 20px; padding: 16px; background: #eff6ff; border-radius: 8px; display: none; }
+    .info-bar { background: #0F2A44; color: white; padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; margin-bottom: 16px; }
+    .btn-next { display: none; margin-top: 16px; width: 100%; padding: 14px; background: #FFC107; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+    .btn-finish { display: none; margin-top: 10px; width: 100%; padding: 14px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tryout SKD CPNS Gratis</h1>
+    <p>110 Soal | 100 Menit | TWK - TIU - TKP | Passing Grade Kepmenpanrb 674/2026</p>
+  </header>
+
+  <main>
+    <div class="info-bar">
+      <div>📝 Soal <span id="nomorTampil">1</span> dari <span id="totalSoal">0</span></div>
+      <div>⏰ <span id="timer">100:00</span></div>
+      <div>⭐ Skor: <span id="skorTotal">0</span></div>
+    </div>
+    <div class="label" id="label"></div>
+    <h3 id="pertanyaan"></h3>
+    <div id="pilihan"></div>
+    <div id="hasil"></div>
+    <button id="btnBerikutnya" class="btn-next" onclick="soalBerikutnya()">Soal Berikutnya ➡️</button>
+    <button id="btnSelesai" class="btn-finish" onclick="selesaiTryout()">Selesaikan Tryout ✅</button>
+  </main>
+
+  <script src="soal.js"></script>
+  <script>
+    let nomorSoal = 0;
+    let skorTWK = 0, skorTIU = 0, skorTKP = 0;
+    let sudahJawab = false;
+    let sisaDetik = 100 * 60;
+
+    
+    function jalanTimer() {
+      setInterval(function() {
+        sisaDetik--;
+        let menit = Math.floor(sisaDetik / 60);
+        let detik = sisaDetik % 60;
+        document.getElementById("timer").textContent = menit + ":" + (detik < 10 ? "0" + detik : detik);
+        if (sisaDetik <= 0) {
+          alert("Waktu habis!");
+          selesaiTryout();
+        }
+      }, 1000);
+    }
+
+    function tampilkanSoal() {
+      sudahJawab = false;
+      document.getElementById("btnBerikutnya").style.display = "none";
+      document.getElementById("hasil").style.display = "none";
+      document.getElementById("hasil").innerHTML = "";
+
+      const s = soal[nomorSoal];
+      document.getElementById("label").textContent = s.bagian + " | Level: " + s.level;
+      document.getElementById("pertanyaan").textContent = s.pertanyaan;
+      document.getElementById("nomorTampil").textContent = nomorSoal + 1;
+      document.getElementById("totalSoal").textContent = soal.length;
+
+      const kotak = document.getElementById("pilihan");
+      kotak.innerHTML = "";
+
+      s.pilihan.forEach(function (teks, i) {
+        const tombol = document.createElement("button");
+        tombol.className = "opsi";
+        tombol.textContent = String.fromCharCode(65 + i) + ". " + teks;
+        tombol.onclick = function () { pilih(i, tombol); };
+        kotak.appendChild(tombol);
+      });
+
+      if (nomorSoal === soal.length - 1) {
+        document.getElementById("btnSelesai").style.display = "block";
+      } else {
+        document.getElementById("btnSelesai").style.display = "none";
+      }
+    }
+
+    function pilih(i, tombol) {
+      if (sudahJawab) return;
+      sudahJawab = true;
+
+      const s = soal[nomorSoal];
+      const semuaTombol = document.querySelectorAll(".opsi");
+      const hasil = document.getElementById("hasil");
+
+      semuaTombol[s.jawaban].classList.add("benar");
+
+      let dapat = 0;
+      if (i === s.jawaban) {
+        dapat = 5;
+        hasil.innerHTML = "<b>Benar!</b> Skor: +5<br><br>Pembahasan: " + s.pembahasan;
+      } else {
+        tombol.classList.add("salah");
+        hasil.innerHTML = "<b>Salah.</b> Skor: 0<br><br>Pembahasan: " + s.pembahasan;
+      }
+
+      if (s.bagian === "TWK") skorTWK += dapat;
+      if (s.bagian === "TIU") skorTIU += dapat;
+      if (s.bagian === "TKP") skorTKP += dapat;
+
+      document.getElementById("skorTotal").textContent = skorTWK + skorTIU + skorTKP;
+      hasil.style.display = "block";
+      document.getElementById("btnBerikutnya").style.display = "block";
+    }
+
+    function soalBerikutnya() {
+      nomorSoal++;
+      if (nomorSoal < soal.length) {
+        tampilkanSoal();
+        window.scrollTo(0,0);
+      } else {
+        selesaiTryout();
+      }
+    }
+
+    function selesaiTryout() {
+      let total = skorTWK + skorTIU + skorTKP;
+      let lulus = (skorTWK >= 65 && skorTIU >= 80 && skorTKP >= 166) ? "<h2 style='color:green;'>SELAMAT, KAMU LULUS! 🎉</h2>" : "<h2 style='color:red;'>BELUM LULUS, TETAP SEMANGAT! 💪</h2>";
+      document.getElementById("pilihan").innerHTML = "";
+      document.getElementById("pertanyaan").textContent = "Hasil Tryout";
+      document.getElementById("label").textContent = "Selesai";
+      document.getElementById("hasil").innerHTML = lulus + "<p>TWK: " + skorTWK + " (Minimal 65)</p><p>TIU: " + skorTIU + " (Minimal 80)</p><p>TKP: " + skorTKP + " (Minimal 166)</p><p><b>Total: " + total + "</b></p><p>Passing Grade 2026 - Kepmenpanrb 674/2026</p><button onclick='location.reload()' style='padding:12px 20px;background:#0F2A44;color:white;border:none;border-radius:8px;cursor:pointer;'>Ulangi Tryout 🔄</button>";
+      document.getElementById("hasil").style.display = "block";
+      document.getElementById("btnBerikutnya").style.display = "none";
+      document.getElementById("btnSelesai").style.display = "none";
+    }
+
+    tampilkanSoal();
+    jalanTimer();
+  </script>
+</body>
+</html>
