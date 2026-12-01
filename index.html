@@ -1,128 +1,337 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tryout SKD CPNS - Urut TWK TIU TKP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tryout SKD CPNS Gratis</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f4f8;margin:0}
 header{background:#0F2A44;color:#fff;padding:20px;text-align:center}
+header h1{margin:0}
+header p{color:#FFC107;margin:6px 0 0}
 .wrap{max-width:900px;margin:16px auto;padding:0 12px}
 .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
 .btn{width:100%;padding:14px;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
-.btn-yellow{background:#FFC107}.btn-blue{background:#2563eb;color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-dark{background:#0F2A44;color:#fff}
+.btn-yellow{background:#FFC107}
+.btn-blue{background:#2563eb;color:#fff}
+.btn-green{background:#16a34a;color:#fff}
+.btn-orange{background:#f59e0b}
 input{width:100%;padding:13px;border:2px solid #cbd5e1;border-radius:8px;margin:7px 0;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.paket{border:2px solid #e2e8f0;border-radius:12px;padding:16px;cursor:pointer}.paket:hover{border-color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.paket{border:2px solid #e2e8f0;border-radius:12px;padding:16px;cursor:pointer}
+.paket:hover{border-color:#2563eb}
 .badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 8px;border-radius:99px;font-size:12px;font-weight:bold}
-.opsi{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;padding:12px;border-radius:8px;margin-top:9px;cursor:pointer}
+.opsi{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #cbd5e1;padding:12px;border-radius:8px;margin-top:9px;cursor:pointer;font-size:15px}
+.opsi:hover{border-color:#2563eb}
 .opsi.sel{border-color:#2563eb;background:#dbeafe;font-weight:bold}
 .topbar{background:#0F2A44;color:#fff;padding:12px;border-radius:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.panel{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}.num{padding:9px 0;text-align:center;border-radius:6px;background:#e2e8f0;cursor:pointer;font-size:13px;font-weight:bold}.num.done{background:#16a34a;color:#fff}.num.ragu{background:#f59e0b;color:#fff}.num.active{outline:3px solid #2563eb}
+.panel{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.num{padding:9px 0;text-align:center;border-radius:6px;background:#e2e8f0;cursor:pointer;font-size:13px;font-weight:bold}
+.num.done{background:#16a34a;color:#fff}
+.num.ragu{background:#f59e0b;color:#fff}
+.num.active{outline:3px solid #2563eb}
+.cerita{background:#f8fafc;border-left:4px solid #1e3a8a;padding:4px 16px;margin:12px 0;border-radius:6px;line-height:1.6}
+#gambar{text-align:center;margin:12px 0}
+#gambar svg,.opsi svg{vertical-align:middle}
+.bahas{border:1px solid #e2e8f0;padding:10px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.5}
 #loginScreen{position:fixed;inset:0;background:#0F2A44;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
-<div id="loginScreen"><div class="card" style="max-width:380px;width:100%;text-align:center;">
-<div style="font-size:50px;">🎯</div><h2>Tryout SKD CPNS</h2><p style="color:#64748b;">5 Paket • Urut TWK TIU TKP • CAT BKN</p>
-<input id="namaInput" placeholder="Nama lengkap"><input id="emailInput" placeholder="email@gmail.com">
-<button class="btn btn-yellow" onclick="masuk()">Masuk & Mulai ➡️</button>
-</div></div>
 
-<header><h1>🎯 TRYOUT SKD CPNS</h1><p id="welcomeText">Urut TWK • TIU • TKP - Anti Bocor</p></header>
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="card" style="max-width:380px;width:100%;text-align:center;">
+    <div style="font-size:50px;">🎯</div>
+    <h2>Tryout SKD CPNS</h2>
+    <p style="color:#64748b;">5 Paket • Urut TWK TIU TKP • Gratis</p>
+    <input id="namaInput" placeholder="Nama lengkap">
+    <input id="emailInput" placeholder="email@gmail.com">
+    <button class="btn btn-yellow" onclick="masuk()">Masuk &amp; Mulai ➡️</button>
+  </div>
+</div>
+
+<header>
+  <h1>🎯 TRYOUT SKD CPNS</h1>
+  <p id="welcomeText">Simulasi gratis • Urut TWK • TIU • TKP</p>
+</header>
 
 <div class="wrap">
-<div id="pageDashboard"><div class="card"><h2 id="haloNama">Halo 👋</h2><p id="haloEmail" style="color:#64748b;"></p>
-<div class="grid"><div style="background:#eff6ff;padding:14px;border-radius:10px;"><b>🏆 Best Score</b><div id="bestScore" style="font-size:22px;font-weight:bold;">0</div></div>
-<div style="background:#fefce8;padding:14px;border-radius:10px;"><b>📚 Selesai</b><div id="paketDone" style="font-size:22px;font-weight:bold;">0 / 5</div></div></div></div>
-<div class="card"><h3>📦 Pilih Paket - Urut TWK TIU TKP</h3><div class="grid" id="listPaket"></div></div></div>
 
-<div id="pageTryout" class="hidden"><div class="card">
-<div class="topbar"><div>📝 <span id="nomorTampil">1</span>/<span id="totalSoal">110</span> | <span id="paketLabel">Paket 1</span></div><div>⏰ <span id="timer">100:00</span></div><div>✅ <span id="skorTotal">0 terjawab</span></div></div>
-<div id="label" style="color:#475569;font-size:14px;font-weight:bold;"></div><h3 id="pertanyaan"></h3><div id="pilihan"></div>
-<div style="display:flex;gap:8px;margin-top:12px;"><button class="btn" style="background:#f59e0b;" onclick="toggleRagu()">🚩 Ragu</button><button class="btn btn-yellow" onclick="soalBerikutnya()">Berikutnya ➡️</button></div>
-<div class="panel" id="panelNomor"></div>
-<button class="btn btn-green" style="margin-top:14px;" onclick="selesaiTryout()">Selesaikan Tryout ✅</button>
-</div></div>
+  <!-- DASHBOARD -->
+  <div id="pageDashboard">
+    <div class="card">
+      <h2 id="haloNama">Halo 👋</h2>
+      <p id="haloEmail" style="color:#64748b;"></p>
+      <div class="grid">
+        <div style="background:#eff6ff;padding:14px;border-radius:10px;"><b>🏆 Nilai Terbaik</b><div id="bestScore" style="font-size:22px;font-weight:bold;">0</div></div>
+        <div style="background:#fefce8;padding:14px;border-radius:10px;"><b>📚 Paket Selesai</b><div id="paketDone" style="font-size:22px;font-weight:bold;">0 / 5</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📦 Pilih Paket</h3>
+      <div class="grid" id="listPaket"></div>
+      <p style="font-size:12px;color:#94a3b8;">Ini simulasi latihan, bukan soal resmi BKN.</p>
+    </div>
+  </div>
 
-<div id="pageHasil" class="hidden"><div class="card" id="hasilFinal"></div></div>
+  <!-- TRYOUT -->
+  <div id="pageTryout" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <div>📝 <span id="nomorTampil">1</span>/<span id="totalSoal">110</span> | <span id="paketLabel">Paket 1</span></div>
+        <div>⏰ <span id="timer">100:00</span></div>
+        <div>✅ <span id="skorTotal">0 terjawab</span></div>
+      </div>
+      <div id="label" style="color:#475569;font-size:14px;font-weight:bold;"></div>
+      <div id="cerita"></div>
+      <div id="gambar"></div>
+      <h3 id="pertanyaan"></h3>
+      <div id="pilihan"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn btn-orange" onclick="toggleRagu()">🚩 Ragu</button>
+        <button class="btn btn-yellow" onclick="soalBerikutnya()">Berikutnya ➡️</button>
+      </div>
+      <div class="panel" id="panelNomor"></div>
+      <button class="btn btn-green" style="margin-top:14px;" onclick="konfirmasiSelesai()">Selesaikan Tryout ✅</button>
+      <button onclick="keluarTryout()" style="margin-top:10px;background:none;border:none;color:#64748b;cursor:pointer;">⬅️ Keluar ke Dashboard</button>
+    </div>
+  </div>
+
+  <!-- HASIL -->
+  <div id="pageHasil" class="hidden"><div class="card" id="hasilFinal"></div></div>
+
 </div>
 
 <script src="Soal.js"></script>
 <script>
-let nama="",email="",paketAktif=1,nomorSoal=0,skorTWK=0,skorTIU=0,skorTKP=0,sisaDetik=6000,timerID=null,jawaban=[],ragu=[],soalAktif=[];
-let dataSoal = (typeof soal!=="undefined")?soal:[];
+const PASSING = { TWK: 65, TIU: 80, TKP: 166 };
+const URUTAN = { TWK: 1, TIU: 2, TKP: 3 };
+const DURASI_DETIK = 100 * 60;
 
-// FIX: GAK DIACAK, URUT TWK -> TIU -> TKP
-function getSoalPaket(p){
-  let twk = dataSoal.filter(s=>s.bagian==='TWK');
-  let tiu = dataSoal.filter(s=>s.bagian==='TIU');
-  let tkp = dataSoal.filter(s=>s.bagian==='TKP');
-  let urut = [...twk, ...tiu, ...tkp];
-  if(urut.length===0) urut = dataSoal; // kalau di Soal.js gak ada label bagian, pakai urutan file asli
-  if(dataSoal.length > 110){
-    let start = (p-1)*110;
-    return dataSoal.slice(start, start+110);
-  }
-  return urut.slice(0,110);
+let nama = "", email = "", paketAktif = 1, nomorSoal = 0;
+let sisaDetik = DURASI_DETIK, timerID = null, sudahSelesai = false;
+let jawaban = [], ragu = [], soalAktif = [];
+const dataSoal = (typeof soal !== "undefined") ? soal : [];
+
+function el(id) { return document.getElementById(id); }
+
+// ====== LOGIN (sementara, disimpan di browser) ======
+function masuk() {
+  const n = el("namaInput").value.trim();
+  const e = el("emailInput").value.trim();
+  if (n.length < 3) { alert("Isi nama lengkap dulu."); return; }
+  if (!e.includes("@")) { alert("Email belum benar."); return; }
+  localStorage.setItem("namaCPNS", n);
+  localStorage.setItem("emailCPNS", e);
+  cekLogin();
 }
 
-function masuk(){let n=document.getElementById('namaInput').value.trim(); let e=document.getElementById('emailInput').value.trim(); if(n.length<3){alert('Nama dulu mas!');return;} if(!e.includes('@')){alert('Email salah mas!');return;} localStorage.setItem('namaCPNS',n); localStorage.setItem('emailCPNS',e); cekLogin();}
-function cekLogin(){nama=localStorage.getItem('namaCPNS'); email=localStorage.getItem('emailCPNS'); if(nama&&email){document.getElementById('loginScreen').style.display='none'; document.getElementById('haloNama').textContent='Halo '+nama+' 👋'; document.getElementById('haloEmail').textContent=email; renderPaket(); renderBest();} }
-function showPage(id){['pageDashboard','pageTryout','pageHasil'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo(0,0);}
-function renderPaket(){let h=''; let done=JSON.parse(localStorage.getItem('donePaket')||'[]'); for(let i=1;i<=5;i++){let isDone=done.includes(i); h+=`<div class="paket" onclick="mulaiTryout(${i})"><b>📦 Paket ${i}</b> <span class="badge">${isDone?'✅ SELESAI':'URUT TWK TIU TKP'}</span><p style="color:#64748b;font-size:13px;">1-30 TWK • 31-65 TIU • 66-110 TKP<br>110 Soal - Tidak diacak</p><button class="btn ${isDone?'btn-green':'btn-yellow'}">${isDone?'Ulangi':'Mulai ➡️'}</button></div>`;} document.getElementById('listPaket').innerHTML=h;}
-function renderBest(){let best=localStorage.getItem('bestScore')||0; let done=JSON.parse(localStorage.getItem('donePaket')||'[]'); document.getElementById('bestScore').textContent=best; document.getElementById('paketDone').textContent=done.length+' / 5';}
+function cekLogin() {
+  nama = localStorage.getItem("namaCPNS");
+  email = localStorage.getItem("emailCPNS");
+  if (nama && email) {
+    el("loginScreen").style.display = "none";
+    el("haloNama").textContent = "Halo " + nama + " 👋";
+    el("haloEmail").textContent = email;
+    renderPaket();
+    renderBest();
+  }
+}
 
-function mulaiTryout(p){paketAktif=p; soalAktif=getSoalPaket(p); nomorSoal=0; sisaDetik=6000; jawaban=new Array(soalAktif.length).fill(-1); ragu=new Array(soalAktif.length).fill(false); document.getElementById('paketLabel').textContent='Paket '+p+' (Urut)'; document.getElementById('totalSoal').textContent=soalAktif.length; showPage('pageTryout'); tampilkanSoal(); jalanTimer();}
-function jalanTimer(){if(timerID)clearInterval(timerID); timerID=setInterval(()=>{sisaDetik--; let m=Math.floor(sisaDetik/60), d=sisaDetik%60; document.getElementById('timer').textContent=m+':'+(d<10?'0'+d:d); if(sisaDetik<=0){clearInterval(timerID); selesaiTryout();}},1000);}
+function showPage(id) {
+  ["pageDashboard", "pageTryout", "pageHasil"].forEach(function (x) { el(x).classList.add("hidden"); });
+  el(id).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
 
-function tampilkanSoal(){
-  let s=soalAktif[nomorSoal]; 
-  document.getElementById('label').textContent= s.bagian + ' • Soal '+(nomorSoal+1)+' dari '+soalAktif.length+' • URUT - Tidak Diacak';
-  document.getElementById('pertanyaan').textContent=(nomorSoal+1)+'. '+s.pertanyaan;
-  document.getElementById('nomorTampil').textContent=nomorSoal+1;
-  let kotak=document.getElementById('pilihan'); kotak.innerHTML='';
-  s.pilihan.forEach((teks,i)=>{
-    let b=document.createElement('button'); b.className='opsi'+(jawaban[nomorSoal]===i?' sel':''); b.textContent=String.fromCharCode(65+i)+'. '+teks;
-    b.onclick=()=>{ jawaban[nomorSoal]=i; tampilkanSoal(); hitungTerjawab(); };
+// ====== DASHBOARD ======
+function renderPaket() {
+  const done = JSON.parse(localStorage.getItem("donePaket") || "[]");
+  let h = "";
+  for (let i = 1; i <= 5; i++) {
+    const sudah = done.includes(i);
+    h += '<div class="paket" onclick="mulaiTryout(' + i + ')">' +
+         '<b>📦 Paket ' + i + '</b> <span class="badge">' + (sudah ? "✅ SELESAI" : "TWK • TIU • TKP") + '</span>' +
+         '<p style="color:#64748b;font-size:13px;">110 soal • 100 menit<br>Soal tidak diacak</p>' +
+         '<button class="btn ' + (sudah ? "btn-green" : "btn-yellow") + '">' + (sudah ? "Ulangi" : "Mulai ➡️") + '</button></div>';
+  }
+  el("listPaket").innerHTML = h;
+}
+
+function renderBest() {
+  const best = localStorage.getItem("bestScore") || 0;
+  const done = JSON.parse(localStorage.getItem("donePaket") || "[]");
+  el("bestScore").textContent = best;
+  el("paketDone").textContent = done.length + " / 5";
+}
+
+// ====== AMBIL SOAL PAKET ======
+// Kalau Soal.js berisi 550+ soal: paket 1 = soal 1-110, paket 2 = 111-220, dst.
+// Kalau soalnya masih sedikit: semua soal dipakai di tiap paket.
+// Hasilnya selalu diurutkan TWK, lalu TIU, lalu TKP.
+function getSoalPaket(p) {
+  let kumpulan = dataSoal;
+  if (dataSoal.length >= p * 110) kumpulan = dataSoal.slice((p - 1) * 110, p * 110);
+  return kumpulan
+    .map(function (s, i) { return { s: s, i: i }; })
+    .sort(function (a, b) { return (URUTAN[a.s.bagian] - URUTAN[b.s.bagian]) || (a.i - b.i); })
+    .map(function (x) { return x.s; });
+}
+
+// ====== MULAI / KELUAR ======
+function mulaiTryout(p) {
+  paketAktif = p;
+  soalAktif = getSoalPaket(p);
+  if (soalAktif.length === 0) { alert("Soal belum tersedia."); return; }
+  nomorSoal = 0;
+  sudahSelesai = false;
+  sisaDetik = DURASI_DETIK;
+  jawaban = new Array(soalAktif.length).fill(-1);
+  ragu = new Array(soalAktif.length).fill(false);
+  el("paketLabel").textContent = "Paket " + p;
+  el("totalSoal").textContent = soalAktif.length;
+  showPage("pageTryout");
+  tampilkanSoal();
+  hitungTerjawab();
+  jalanTimer();
+}
+
+function keluarTryout() {
+  if (!confirm("Keluar dari tryout? Jawabanmu tidak disimpan.")) return;
+  clearInterval(timerID);
+  showPage("pageDashboard");
+}
+
+// ====== TIMER ======
+function jalanTimer() {
+  if (timerID) clearInterval(timerID);
+  el("timer").textContent = "100:00";
+  timerID = setInterval(function () {
+    sisaDetik--;
+    const m = Math.floor(sisaDetik / 60), d = sisaDetik % 60;
+    el("timer").textContent = m + ":" + (d < 10 ? "0" + d : d);
+    if (sisaDetik <= 0) {
+      alert("Waktu habis! Jawabanmu dikumpulkan otomatis.");
+      selesaiTryout();
+    }
+  }, 1000);
+}
+
+// ====== TAMPILKAN SOAL ======
+function tampilkanSoal() {
+  const s = soalAktif[nomorSoal];
+  if (!s) return;
+
+  el("nomorTampil").textContent = nomorSoal + 1;
+  el("label").textContent = s.bagian + " • Soal " + (nomorSoal + 1) + " dari " + soalAktif.length;
+
+  el("cerita").innerHTML = s.cerita
+    ? '<div class="cerita">' + s.cerita.split("\n\n").map(function (p) { return "<p>" + p.trim() + "</p>"; }).join("") + "</div>"
+    : "";
+  el("gambar").innerHTML = s.gambar || "";
+  el("pertanyaan").textContent = (nomorSoal + 1) + ". " + s.pertanyaan;
+
+  const kotak = el("pilihan");
+  kotak.innerHTML = "";
+  s.pilihan.forEach(function (teks, i) {
+    const b = document.createElement("button");
+    b.className = "opsi" + (jawaban[nomorSoal] === i ? " sel" : "");
+    b.innerHTML = String.fromCharCode(65 + i) + ". " + teks;
+    b.onclick = function () { jawaban[nomorSoal] = i; tampilkanSoal(); hitungTerjawab(); };
     kotak.appendChild(b);
   });
-  document.getElementById('panelNomor').innerHTML=soalAktif.map((_,i)=>`<div class="num ${jawaban[i]>=0?'done':''} ${ragu[i]?'ragu':''} ${i===nomorSoal?'active':''}" onclick="loncat(${i})">${i+1}</div>`).join('');
-}
-function hitungTerjawab(){let j=jawaban.filter(x=>x>=0).length; document.getElementById('skorTotal').textContent=j+' terjawab';}
-function loncat(i){nomorSoal=i; tampilkanSoal();}
-function soalBerikutnya(){if(nomorSoal<soalAktif.length-1){nomorSoal++; tampilkanSoal();} else selesaiTryout();}
-function toggleRagu(){ragu[nomorSoal]=!ragu[nomorSoal]; tampilkanSoal();}
 
-function hitungSkorAkhir(){
-  skorTWK=0;skorTIU=0;skorTKP=0;
-  soalAktif.forEach((s,idx)=>{
-    if(jawaban[idx]<0) return;
-    let d=0;
-    if(s.bagian==='TKP'){
-      if(s.skor) d=s.skor[jawaban[idx]];
-      else d=(jawaban[idx]===s.jawaban)?5:Math.max(1,5-Math.abs(jawaban[idx]-s.jawaban));
+  el("panelNomor").innerHTML = soalAktif.map(function (_, i) {
+    return '<div class="num ' + (jawaban[i] >= 0 ? "done" : "") + " " + (ragu[i] ? "ragu" : "") + " " + (i === nomorSoal ? "active" : "") +
+           '" onclick="loncat(' + i + ')">' + (i + 1) + "</div>";
+  }).join("");
+}
+
+function hitungTerjawab() {
+  const n = jawaban.filter(function (x) { return x >= 0; }).length;
+  el("skorTotal").textContent = n + " terjawab";
+}
+
+function loncat(i) { nomorSoal = i; tampilkanSoal(); window.scrollTo(0, 0); }
+function soalBerikutnya() {
+  if (nomorSoal < soalAktif.length - 1) { nomorSoal++; tampilkanSoal(); window.scrollTo(0, 0); }
+  else konfirmasiSelesai();
+}
+function toggleRagu() { ragu[nomorSoal] = !ragu[nomorSoal]; tampilkanSoal(); }
+
+// ====== PENILAIAN ======
+function nilaiSoal(s, j) {
+  if (j < 0) return 0;
+  if (s.bagian === "TKP") {
+    if (s.skor) return s.skor[j];
+    if (typeof s.jawaban === "number") return (j === s.jawaban) ? 5 : Math.max(1, 5 - Math.abs(j - s.jawaban));
+    return 0;
+  }
+  return (j === s.jawaban) ? 5 : 0;
+}
+
+function teksPilihan(s, i) {
+  const p = s.pilihan[i];
+  return String.fromCharCode(65 + i) + (p.indexOf("<svg") === 0 ? " (gambar)" : ". " + p);
+}
+
+function konfirmasiSelesai() {
+  const kosong = jawaban.filter(function (x) { return x < 0; }).length;
+  const pesan = kosong > 0 ? "Masih ada " + kosong + " soal belum dijawab. Tetap selesai?" : "Yakin ingin menyelesaikan tryout?";
+  if (confirm(pesan)) selesaiTryout();
+}
+
+function selesaiTryout() {
+  if (sudahSelesai) return;
+  sudahSelesai = true;
+  clearInterval(timerID);
+
+  const skor = { TWK: 0, TIU: 0, TKP: 0 };
+  soalAktif.forEach(function (s, i) { skor[s.bagian] += nilaiSoal(s, jawaban[i]); });
+  const total = skor.TWK + skor.TIU + skor.TKP;
+  const lulus = skor.TWK >= PASSING.TWK && skor.TIU >= PASSING.TIU && skor.TKP >= PASSING.TKP;
+
+  const done = JSON.parse(localStorage.getItem("donePaket") || "[]");
+  if (!done.includes(paketAktif)) { done.push(paketAktif); localStorage.setItem("donePaket", JSON.stringify(done)); }
+  const best = parseInt(localStorage.getItem("bestScore") || 0);
+  if (total > best) localStorage.setItem("bestScore", total);
+
+  function baris(b, ket) {
+    return "<p><b>" + b + ": " + skor[b] + "</b> (minimal " + PASSING[b] + ") " + (skor[b] >= PASSING[b] ? "✅" : "❌") + " - " + ket + "</p>";
+  }
+
+  const pembahasan = soalAktif.map(function (s, i) {
+    const j = jawaban[i];
+    const nilai = nilaiSoal(s, j);
+    let info;
+    if (s.bagian === "TKP") {
+      const maks = s.skor ? Math.max.apply(null, s.skor) : 5;
+      info = "Skor kamu: " + nilai + " (skor tertinggi: " + maks + ")";
     } else {
-      d=(jawaban[idx]===s.jawaban)?5:0;
+      info = "Kunci: " + teksPilihan(s, s.jawaban);
     }
-    if(s.bagian==='TWK')skorTWK+=d; if(s.bagian==='TIU')skorTIU+=d; if(s.bagian==='TKP')skorTKP+=d;
-  });
+    return '<div class="bahas"><b>' + (i + 1) + ". [" + s.bagian + (s.subtopik ? " - " + s.subtopik : "") + "]</b> " +
+      (nilai > 0 && s.bagian !== "TKP" ? "✅ +5" : (s.bagian === "TKP" ? "" : "❌ 0")) + "<br>" +
+      (s.cerita ? "<details><summary>Lihat cerita soal</summary>" + s.cerita.split("\n\n").map(function (p) { return "<p>" + p.trim() + "</p>"; }).join("") + "</details>" : "") +
+      s.pertanyaan + "<br><small>Jawabanmu: " + (j >= 0 ? teksPilihan(s, j) : "tidak dijawab") + "<br>" + info +
+      "<br><br>Pembahasan: " + (s.pembahasan || "-") + "</small></div>";
+  }).join("");
+
+  el("hasilFinal").innerHTML =
+    "<h2>" + (lulus ? "<span style='color:green;'>LULUS passing grade 🎉</span>" : "<span style='color:red;'>Belum lulus passing grade 💪</span>") + "</h2>" +
+    "<p>Halo " + nama + " • Paket " + paketAktif + "</p>" +
+    baris("TWK", "benar 5, salah 0") + baris("TIU", "benar 5, salah 0") + baris("TKP", "nilai 1-5") +
+    "<h3>Total: " + total + "</h3>" +
+    "<p style='font-size:12px;color:#64748b;'>Passing grade mengacu pada Kepmen PANRB 674 Tahun 2026 (kebutuhan umum). Ini simulasi latihan, bukan soal resmi BKN.</p>" +
+    "<hr><h3>Pembahasan</h3>" + pembahasan + "<br>" +
+    "<button class='btn btn-yellow' onclick=\"showPage('pageDashboard');renderPaket();renderBest();\">Kembali ke Dashboard ➡️</button>";
+  showPage("pageHasil");
 }
 
-function selesaiTryout(){
-  clearInterval(timerID); hitungSkorAkhir();
-  let total=skorTWK+skorTIU+skorTKP; let lulus=(skorTWK>=65&&skorTIU>=80&&skorTKP>=166);
-  let done=JSON.parse(localStorage.getItem('donePaket')||'[]'); if(!done.includes(paketAktif)){done.push(paketAktif); localStorage.setItem('donePaket',JSON.stringify(done));}
-  let best=parseInt(localStorage.getItem('bestScore')||0); if(total>best) localStorage.setItem('bestScore',total);
-  showPage('pageHasil');
-  let pembahasanHTML = soalAktif.map((s,i)=>{
-    let j=jawaban[i]; let benar=s.jawaban; let status='';
-    if(s.bagian==='TKP'){ let skor = (j>=0?(s.skor?s.skor[j]: (j===benar?5:Math.max(1,5-Math.abs(j-benar)))):0); status='Skor TKP: '+skor; }
-    else { status=(j===benar)?'✅ Benar +5':'❌ Salah 0'; }
-    return `<div style="border:1px solid #e2e8f0;padding:10px;border-radius:8px;margin-top:8px;"><b>${i+1}. ${s.bagian}</b> - ${status}<br>${s.pertanyaan}<br><small>Jawab kamu: ${j>=0?String.fromCharCode(65+j)+'. '+s.pilihan[j]:'Tidak dijawab'}<br>Kunci: ${String.fromCharCode(65+benar)+'. '+s.pilihan[benar]}<br>Pembahasan: ${s.pembahasan||'-'}</small></div>`;
-  }).join('');
-  document.getElementById('hasilFinal').innerHTML=`<h2>${lulus?"<span style='color:green;'>LULUS! 🎉</span>":"<span style='color:red;'>BELUM LULUS 💪</span>"}</h2><p>Halo ${nama} • Paket ${paketAktif} • Urut TWK TIU TKP</p><p><b>TWK: ${skorTWK}</b> (Minimal 65) ${skorTWK>=65?'✅':'❌'} - Benar 5, Salah 0</p><p><b>TIU: ${skorTIU}</b> (Minimal 80) ${skorTIU>=80?'✅':'❌'} - Benar 5, Salah 0</p><p><b>TKP: ${skorTKP}</b> (Minimal 166) ${skorTKP>=166?'✅':'❌'} - Nilai 1-5</p><h3>Total: ${total}</h3><hr><h3>Pembahasan (Baru Muncul Sekarang):</h3>${pembahasanHTML}<br><button class="btn btn-yellow" onclick="showPage('pageDashboard');renderPaket();renderBest();">Kembali ke Dashboard ➡️</button>`;
-}
 cekLogin();
 </script>
 </body>
